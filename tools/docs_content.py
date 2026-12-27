@@ -58,7 +58,7 @@ GUIDE = [
         "About 200 MB of free space for the app and room for your data.",
         "The Microsoft WebView2 runtime. It is already on current Windows 11 and most "
         "Windows 10 machines. If the window opens blank, see Troubleshooting.",
-        "Python 3.11 or newer, only if you choose to run Pipeline from the source code. "
+        "Python 3.12 or newer, only if you choose to run Pipeline from the source code. "
         "The Windows app does not need Python.",
     ]),
 
@@ -83,7 +83,7 @@ GUIDE = [
      "software. Click More info, then click Run anyway. You only do this once."),
     ("h3", "Option 2: Run it from the source code"),
     ("steps", [
-        "Install Python 3.11 or newer from python.org. On the first screen of the "
+        "Install Python 3.12 or newer from python.org. On the first screen of the "
         "installer, tick Add Python to PATH.",
         "Download the project (the green Code button, then Download ZIP, or use git) "
         "and extract it to a folder.",

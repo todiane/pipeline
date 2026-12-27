@@ -1,8 +1,8 @@
 # Server install (self-hosted). The desktop app uses requirements.txt,
 # which carries Windows-only packages (pywebview, pywin32, waitress) that a Linux server must
 # not install. Keep the two in step when a package is added.
-adminita==0.2.1
-Django==5.2.20
+adminita==0.2.6
+Django==6.1.4
 django-environ==0.14.0
 djangorestframework==3.18.3
 whitenoise==6.12.0

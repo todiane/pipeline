@@ -84,7 +84,7 @@ saying why they fit. Outreach is left to you.
 
 ## What you need
 
-- **Python 3.11 or newer** (3.13 is what it is developed on) and `git`, to run
+- **Python 3.12 or newer** (3.13 is what it is developed on) and `git`, to run
   from source.
 - **Windows 10/11** for the desktop app (`Pipeline.exe`), which also needs the
   Microsoft WebView2 runtime (already present on current Windows 11 and most

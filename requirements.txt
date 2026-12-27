@@ -1,8 +1,8 @@
 # Exact versions this project was developed and tested with (Python 3.13;
-# 3.11 or newer works). Bump them deliberately and re-test, rather than letting
+# 3.12 or newer is required by Django 6.1). Bump them deliberately and re-test, rather than letting
 # a fresh install pull whatever is newest.
-adminita==0.2.1
-Django==5.2.20
+adminita==0.2.6
+Django==6.1.4
 django-environ==0.14.0
 djangorestframework==3.18.3
 whitenoise==6.12.0

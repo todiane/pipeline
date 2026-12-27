@@ -34,7 +34,15 @@ class CentralAdminEmailHandler(AdminEmailHandler):
             return
         super().emit(record)
 
-    def connection(self):
+    def send_mail(self, subject, message, *args, **kwargs):
+        # Django 6.1 refuses a handler that has a "connection" method, and a
+        # fail_silently passed next to a connection: the connection carries it.
+        from django.core.mail import mail_admins
+
+        kwargs.pop("fail_silently", None)
+        mail_admins(subject, message, *args, connection=self.alert_connection(), **kwargs)
+
+    def alert_connection(self):
         from django.conf import settings as s
         from django.core.mail import get_connection
 

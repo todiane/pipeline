@@ -1,0 +1,3 @@
+# PDFs look like text to Git, and changed line endings would damage them.
+*.pdf binary
+*.jpg binary

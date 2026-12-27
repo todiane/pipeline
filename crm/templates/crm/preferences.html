@@ -1,0 +1,48 @@
+<!-- crm/templates/crm/preferences.html -->
+{% extends 'base.html' %}
+{% block title %}Settings - Pipeline{% endblock %}
+
+{% block content %}
+<div class="container mx-auto px-4 py-8">
+    <h1 class="text-3xl font-bold text-gray-800 mb-6">Settings</h1>
+
+    <div class="bg-white shadow-md rounded-lg p-6 mb-6">
+        <form method="post" class="space-y-6">
+            {% csrf_token %}
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {% for field in form %}
+                <div>
+                    <label for="{{ field.id_for_label }}" class="block text-sm font-medium text-gray-700">{{ field.label }}</label>
+                    {% if field.name == "time_zone" %}
+                    <select name="{{ field.html_name }}" id="{{ field.id_for_label }}" class="mt-1 block w-full bg-white border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                        {% for value, label in field.field.choices %}
+                        <option value="{{ value }}" {% if field.value == value %}selected{% endif %}>{{ label }}</option>
+                        {% endfor %}
+                    </select>
+                    <p class="text-xs text-gray-500 mt-1">Decides when a new day starts, so follow-ups fall due on the right date.</p>
+                    {% else %}
+                    <input type="text" name="{{ field.html_name }}" id="{{ field.id_for_label }}" value="{{ field.value|default:'' }}" maxlength="5" required class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                    <p class="text-xs text-gray-500 mt-1">Shown in front of every amount. Existing amounts are not converted.</p>
+                    {% endif %}
+                    {% if field.errors %}<p class="text-red-500 text-xs mt-1">{{ field.errors|join:", " }}</p>{% endif %}
+                </div>
+                {% endfor %}
+            </div>
+            <div class="flex justify-end">
+                <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded">Save</button>
+            </div>
+        </form>
+    </div>
+
+    {% if user.is_superuser %}
+    <div class="bg-white shadow-md rounded-lg p-6">
+        <h2 class="text-xl font-semibold text-gray-800 mb-2">Backup</h2>
+        <p class="text-sm text-gray-500 mb-6">
+            One zip file with everything: contacts, conversations, purchases, research and screenshots.
+            It holds private details, so keep it somewhere safe.
+        </p>
+        <a href="{% url 'crm:backup' %}" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded">Download backup</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
